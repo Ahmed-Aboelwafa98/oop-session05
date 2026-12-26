@@ -58,6 +58,79 @@
             //If a declared partial method has no implementation, the compiler will remove the method declaration and any calls to it during compilation. This means that there will be no performance overhead, and the method will effectively not exist in the compiled code.
 
             #endregion
+
+            #region Question06
+            DeliveryUtilities.PrintSystemTitle("Smart Delivery Management System");
+
+            // First use of Shipment triggers the static constructor
+            Shipment s1 = new StandardShipment("SH001", 3, new DeliveryAddress("Cairo", "Tahrir St"), "In Transit");
+
+            DeliveryUtilities.PrintSystemTitle("Creating Shipments...");
+            Console.WriteLine("Standard Shipment Created");
+            Shipment s2 = new ExpressShipment("SH002", 2, new DeliveryAddress("Alexandria", "Corniche"), "Out For Delivery");
+            Console.WriteLine("Express Shipment Created");
+            Shipment s3 = new InternationalShipment("SH003", 8, new DeliveryAddress("Riyadh", "Olaya St"), "Delivered");
+            Console.WriteLine("International Shipment Created");
+            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+
+            // Reference assignment
+            DeliveryUtilities.PrintSystemTitle("Object Copying");
+            Shipment assigned = s1;
+            Console.WriteLine($"Original Shipment : {s1.TrackingCode}");
+            Console.WriteLine($"Assigned Shipment : {assigned.TrackingCode}");
+            Console.WriteLine($"Same Object : {ReferenceEquals(s1, assigned)}");
+            Shipment realCopy = s1.CopyShipment();
+            Console.WriteLine($"Real Copy Same Object : {ReferenceEquals(s1, realCopy)}");
+
+            // Shallow copy
+            DeliveryUtilities.PrintSystemTitle("Shallow Copy", '-');
+            Shipment shallow = s1.ShallowCopy();
+            PrintAddresses(s1, shallow);
+            Console.WriteLine("Changing copied shipment address...");
+            shallow.DeliveryAddress.City = "Giza";
+            PrintAddresses(s1, shallow);
+            Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(s1.DeliveryAddress, shallow.DeliveryAddress)}");
+            s1.DeliveryAddress.City = "Cairo"; // reset for the next demo
+
+            // Deep copy
+            DeliveryUtilities.PrintSystemTitle("Deep Copy", '-');
+            Shipment deep = s1.DeepCopy();
+            PrintAddresses(s1, deep);
+            Console.WriteLine("Changing copied shipment address...");
+            deep.DeliveryAddress.City = "Giza";
+            PrintAddresses(s1, deep);
+            Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(s1.DeliveryAddress, deep.DeliveryAddress)}");
+
+            // Extension methods
+            DeliveryUtilities.PrintSystemTitle("Extension Methods");
+            Console.WriteLine(s1.GetSummary());
+            Console.WriteLine(s2.GetSummary());
+            Console.WriteLine(s3.GetSummary());
+            Console.WriteLine();
+            Console.WriteLine($"SH001 Is Delivered : {s1.IsDelivered()}");
+            Console.WriteLine($"SH003 Is Delivered : {s3.IsDelivered()}");
+
+            DeliveryUtilities.PrintSystemTitle("Tracking Status");
+            s1.UpdateTrackingStatus("Out For Delivery");
+
+            DeliveryUtilities.PrintSystemTitle("Static Utilities");
+            DeliveryUtilities.PrintSystemTitle("Delivery Center", '-');
+            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+
+            DeliveryUtilities.PrintSystemTitle("Partial Method");
+            s1.UpdateTrackingStatus("Delivered");
+
+            DeliveryUtilities.PrintSystemTitle("Assignment Completed");
+        }
+
+        static void PrintAddresses(Shipment original, Shipment copy)
+        {
+            Console.WriteLine($"Original Shipment Address : {original.DeliveryAddress.City}");
+            Console.WriteLine($"Copied Shipment Address : {copy.DeliveryAddress.City}");
         }
     }
+
+            #endregion
+
 }
+    
